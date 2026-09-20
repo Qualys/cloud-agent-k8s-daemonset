@@ -7,6 +7,8 @@ data:
   install.sh: |
     #!/bin/bash
 
+    cd /work || exit 1
+
     # Update and install packages
     #set -eux
     #Check Kubernetes Node OS for QCA Compatibility.
@@ -74,7 +76,7 @@ data:
          fi
          Downloadfile()
          {
-             ${DOWNLOAD_CMD} ${TO_FILE_ARG} qualys-cloud-agent.x86_64 ${INSTALLER_FILE_URL}
+             ${DOWNLOAD_CMD} ${TO_FILE_ARG} /work/qualys-cloud-agent.x86_64 ${INSTALLER_FILE_URL}
              if [[ $? != 0 ]];
              then
                  echo "Failed to download installer from ${INSTALLER_FILE_URL}"
@@ -88,7 +90,7 @@ data:
              then
                      Downloadfile
              else
-                 cp $INSTALLER_FILE_URL qualys-cloud-agent.x86_64
+                 cp "$INSTALLER_FILE_URL" /work/qualys-cloud-agent.x86_64
              fi
          else
              echo "No installation path specified for Qualys Cloud Agent"
@@ -96,11 +98,11 @@ data:
          fi
          if [ "$opersys" = "RPM" ];
          then
-                sudo rpm -ivh qualys-cloud-agent.x86_64
+                sudo rpm -ivh /work/qualys-cloud-agent.x86_64
                 sleep 5
                 sudo /usr/local/qualys/cloud-agent/bin/qualys-cloud-agent.sh LogLevel=${LogLevel} ActivationId=${ActivationID} CustomerId=${CustomerID} ServerUri=${ServerUri}
          else
-             sudo dpkg --install qualys-cloud-agent.x86_64
+             sudo dpkg --install /work/qualys-cloud-agent.x86_64
              sleep 5
              sudo /usr/local/qualys/cloud-agent/bin/qualys-cloud-agent.sh LogLevel=${LogLevel} ActivationId=${ActivationID} CustomerId=${CustomerID} ServerUri=${ServerUri}
 
