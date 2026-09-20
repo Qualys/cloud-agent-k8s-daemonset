@@ -22,13 +22,19 @@ spec:
       containers:
       - image: qualys/qca-k8s-bootstrap:latest
         name: qualys-cloud-agent
+        workingDir: /work
         securityContext:
           privileged: true
+          runAsUser: 0
+          runAsNonRoot: false
+          readOnlyRootFilesystem: true
         volumeMounts:
         - name: install-script
           mountPath: /tmp
         - name: host-mount
           mountPath: /host
+        - name: workdir
+          mountPath: /work
       volumes:
       - name: install-script
         configMap:
@@ -36,3 +42,5 @@ spec:
       - name: host-mount
         hostPath:
           path: /tmp/install
+      - name: workdir
+        emptyDir: {}
