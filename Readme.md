@@ -48,6 +48,19 @@ In ./k8s/daemonset.yaml
 image: qualys/qca-k8s-bootstrap:latest
 ```
 
+## Linting the installer
+
+From the repository root, use Bash with [Mike Farah's yq v4](https://github.com/mikefarah/yq) and [ShellCheck](https://www.shellcheck.net/) to check the embedded `install.sh` without running it.
+
+```bash
+(
+  set -o pipefail
+  yq -e -r '.data["install.sh"]' k8s/sampleconfigmap.yaml | shellcheck -
+)
+```
+
+ShellCheck reports line numbers relative to the extracted script. The command exits with a nonzero status if extraction fails or ShellCheck reports findings.
+
 ## Installation
 
 Before installing update the script variables in k8s/sampleconfigmap.yaml .
